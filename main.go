@@ -16,6 +16,9 @@ func (tm *TaskManager) AddTask(t Task) {
     tm.Tasks = append(tm.Tasks, t)
 }
 
+func (tm *TaskManager) GetTasks() []Task{
+	return tm.Tasks
+}
 
 func main() {
 	manager := TaskManager{}
@@ -24,8 +27,16 @@ func main() {
         Title:     "Learn Go structs",
         Completed: false,
 	}
+	task2 := Task{
+		ID:        1,
+        Title:     "Learn Go slices",
+        Completed: false,
+	}
 	manager.AddTask(task1)
+	manager.AddTask(task2)
 
-	fmt.Println(manager.Tasks)
+	tasks := manager.GetTasks()
+	
+	fmt.Println(tasks)
 }
 
